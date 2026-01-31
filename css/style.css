@@ -3,20 +3,24 @@
    ========================================= */
 :root {
     /* Colors */
-    --primary-color: #0a2540;   /* Deep Corporate Blue */
-    --primary-light: #183b5e;   /* Lighter Blue for hover */
-    --accent-color: #00d4ff;    /* Clean Tech Cyan/Teal */
+    --primary-color: #0a2540;
+    /* Deep Corporate Blue */
+    --primary-light: #183b5e;
+    /* Lighter Blue for hover */
+    --accent-color: #00d4ff;
+    /* Clean Tech Cyan/Teal */
     --accent-dark: #00a3cc;
-    --secondary-color: #f7941d; /* Orange for Call to Actions */
-    
+    --secondary-color: #f7941d;
+    /* Orange for Call to Actions */
+
     --text-main: #333333;
     --text-light: #666666;
     --text-white: #ffffff;
-    
+
     --bg-light: #f8f9fa;
     --bg-white: #ffffff;
     --bg-dark: #111111;
-    
+
     --border-color: #e5e7eb;
 
     /* Typography */
@@ -28,7 +32,7 @@
     --spacing-md: 1rem;
     --spacing-lg: 2rem;
     --spacing-xl: 4rem;
-    
+
     /* Layout */
     --container-width: 1200px;
     --header-height: 80px;
@@ -48,10 +52,16 @@ body {
     color: var(--text-main);
     line-height: 1.6;
     background-color: var(--bg-white);
-    padding-top: var(--header-height); /* Prevent content hiding behind fixed header */
+    padding-top: var(--header-height);
+    /* Prevent content hiding behind fixed header */
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     font-family: var(--font-heading);
     color: var(--primary-color);
     margin-bottom: var(--spacing-md);
@@ -83,16 +93,37 @@ img {
     padding: 0 var(--spacing-md);
 }
 
-.text-center { text-align: center; }
-.text-primary { color: var(--primary-color); }
-.text-accent { color: var(--accent-color); }
+.text-center {
+    text-align: center;
+}
 
-.flex { display: flex; }
-.flex-col { flex-direction: column; }
-.justify-between { justify-content: space-between; }
-.items-center { align-items: center; }
+.text-primary {
+    color: var(--primary-color);
+}
 
-.grid { display: grid; }
+.text-accent {
+    color: var(--accent-color);
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.grid {
+    display: grid;
+}
 
 /* Buttons */
 .btn {
@@ -130,7 +161,7 @@ img {
 /* Header */
 header {
     background: var(--bg-white);
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     position: fixed;
     top: 0;
     left: 0;
@@ -146,5 +177,285 @@ footer {
     background: var(--primary-color);
     color: var(--text-white);
     padding: var(--spacing-xl) 0;
-    margin-top: var(--spacing-xl);
+    margin-top: 0;
+    /* Removing top margin as last section might have padding */
+}
+
+/* =========================================
+   5. HOME PAGE SECTIONS
+   ========================================= */
+
+/* Common Section Styles */
+.section-padding {
+    padding: 80px 0;
+}
+
+.bg-light {
+    background-color: var(--bg-light);
+}
+
+.bg-primary {
+    background-color: var(--primary-color);
+}
+
+.text-white {
+    color: var(--text-white);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--secondary-color);
+    margin-top: 8px;
+    border-radius: 2px;
+}
+
+.text-center .section-title::after {
+    margin: 8px auto 0;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    height: 90vh;
+    /* Slightly taller for video impact */
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-white);
+    margin-top: 0;
+    overflow: hidden;
+    /* Ensure video doesn't spill out */
+}
+
+/* Hero Slider */
+.hero-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    background-size: cover;
+    background-position: center;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+/* Slide Overlay (Distinct from global overlay if needed per slide) */
+.slide::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 37, 64, 0.6);
+}
+
+/* Dark Overlay for text readability */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 37, 64, 0.7);
+    /* Deep Blue overlay */
+    z-index: -1;
+}
+
+/* Ensure content is above video */
+.hero-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+/* Grids */
+.grid-2-col {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.grid-3-col {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+@media (max-width: 768px) {
+
+    .grid-2-col,
+    .grid-3-col {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+}
+
+/* Cards */
+.card {
+    background: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-img {
+    height: 220px;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+}
+
+.card:hover .card-img {
+    transform: scale(1.1);
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card-body h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-body p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.card-link {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+/* Services */
+.service-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.icon-box {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+.text-link {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* =========================================
+   6. ANIMATIONS
+   ========================================= */
+
+/* Reveal on Scroll */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered delays for grids */
+.grid .card:nth-child(1) {
+    transition-delay: 0.1s;
+}
+
+.grid .card:nth-child(2) {
+    transition-delay: 0.2s;
+}
+
+.grid .card:nth-child(3) {
+    transition-delay: 0.3s;
+}
+
+.grid .card:nth-child(4) {
+    transition-delay: 0.4s;
+}
+
+.grid .card:nth-child(5) {
+    transition-delay: 0.5s;
+}
+
+.grid .card:nth-child(6) {
+    transition-delay: 0.6s;
+}
+
+.grid .service-item:nth-child(1) {
+    transition-delay: 0.1s;
+}
+
+.grid .service-item:nth-child(2) {
+    transition-delay: 0.2s;
+}
+
+.grid .service-item:nth-child(3) {
+    transition-delay: 0.3s;
 }

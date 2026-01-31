@@ -12,14 +12,17 @@ const HeaderComponent = `
             </a>
         </div>
         <nav>
-            <ul class="flex items-center" style="gap: 2rem;">
+            <ul class="flex items-center" style="gap: 1.5rem;">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About Us</a></li>
-                <li><a href="products.html">Products</a></li>
-                <li><a href="services.html">Services</a></li>
+                <li class="dropdown-trigger" style="position:relative; cursor:pointer;">
+                    <a href="products.html">Products ▾</a>
+                    <!-- Simple Dropdown Content (handled via CSS in future, now just linking main) -->
+                </li>
+                <li><a href="services.html">Turnkey Solutions</a></li>
                 <li><a href="gallery.html">Gallery</a></li>
                 <li><a href="clients.html">Clients</a></li>
-                <li><a href="contact.html" class="btn btn-accent" style="padding: 8px 16px;">Contact Us</a></li>
+                <li><a href="contact.html" class="btn btn-accent" style="padding: 8px 16px;">Get In Touch</a></li>
             </ul>
         </nav>
         <!-- Mobile Menu Toggle (TODO) -->
@@ -31,27 +34,31 @@ const FooterComponent = `
 <footer>
     <div class="container grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
         <div>
-            <h3>Kabira Cleantech</h3>
-            <p>Providing world-class laboratory furniture and clean room solutions.</p>
+            <h3>Kabira Clean Technologies</h3>
+            <p>Plot No. 83A/5, Lane 3, Ramtekdi Industrial Estate, Hadapsar, Pune 411013, Maharashtra.</p>
+            <div style="margin-top: 1rem; display: flex; gap: 10px;">
+                <!-- Social Placeholders -->
+                <span>LinkedIn</span> | <span>Facebook</span> | <span>Instagram</span> | <span>YouTube</span>
+            </div>
         </div>
         <div>
-            <h4>Quick Links</h4>
+            <h4>Products</h4>
             <ul style="line-height: 2;">
-                <li><a href="about.html">About Us</a></li>
-                <li><a href="products.html">Products</a></li>
-                <li><a href="services.html">Services</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="products.html">Laboratory Furniture</a></li>
+                <li><a href="products.html">Fume Hoods</a></li>
+                <li><a href="products.html">Storage Cabinets</a></li>
+                <li><a href="products.html">ESD Workstations</a></li>
+                <li><a href="products.html">Museum Cabinets</a></li>
             </ul>
         </div>
         <div>
-            <h4>Contact</h4>
-            <p>123 Lab Street, Ind. Area</p>
-            <p>Phone: +91 98765 43210</p>
-            <p>Email: info@kabiracleantech.com</p>
+            <h4>Get in Touch</h4>
+            <p style="margin-bottom: 0.5rem;"><strong>Phone:</strong> <br>+91 80109 33080</p>
+            <p><strong>Email:</strong> <br>sales@kabiracleantech.com</p>
         </div>
     </div>
     <div class="container text-center" style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
-        <p>&copy; 2026 Kabira Cleantech. All Rights Reserved.</p>
+        <p>&copy; 2025 Kabira Clean Technologies. All Rights Reserved.</p>
     </div>
 </footer>
 `;
